@@ -1,14 +1,23 @@
 ========
+REFLECTIONS
+========
+
+- Forms
+  -Started off by just importing code from previous guestbook assignment, mainly for practicising css with.
+
+- Map Screen:
+  -Got a google maps style map working with css, however I am having trouble working out how to do a fullscreen version. I can do so wit hscrolling, but if I want associated div and image to fit window dynamically, I am lacking information for that. There is also an issue with the contestant markers maintaining correct position when attempting this. I wanted it more so if using mobile, using a media query the map will be fullscreen with modal forms whenever user clicks on a marker. I will put this on hold and for now stick with a fixed size and just ensure positioning on screen makes sense for mobile devices (if for both landscape and portrait, that'd be great). May be able to have two sizes for the map without causing myself too many problems. UPDATE: Adding extra div allowed resizing just fine, although not in a particularly dynamic way.
+  -Would like to focus screen on map marker. Tested with a href="contestant-test01" but doesn't seem to work. Need something more bespoke I think.
+
+========
 GIT existing project:
 
 git init
 git remote add origin
 git add
 git commit
-git push
-
--u main origin
-
+git push -u origin main
+^upstream
 (branches also need upstream)
 
 ========

@@ -1,14 +1,14 @@
 /* ===Form stylings === */
 
-/* #root {
-  display: flex;
-  justify-content: center;
-} */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+#root {
+  display: flex;
+  flex-grow: 1;
 }
 
 #section-form {
@@ -79,39 +79,22 @@ Placeholder stylings for MyMap
   overflow: auto;
 } */
 
+/* ===from this=== */
+/* 
 #map-div {
-  height: 80vh;
-  width: 80vw;
+  width: 500px;
+  height: 500px;
   display: flex;
-  background-color: blue;
-  color: black;
   position: relative;
   overflow: auto;
 }
 
-/* #map-div {
-  height: 100%;
-  width: 100%;
-  z-index: 1;
-  display: flex;
-  left: 0;
-  top: 0;
-  background-color: blue;
-  color: black;
-  position: fixed;
-  overflow: auto;
-} */
-
-/* #map-div {
-  background-color: #fefefe;
-  margin: auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 3000px;
-  height: 2000px;
-} */
-
 #map-div-b {
+  width: 1000px;
+  height: 1000px;
+  display: flex;
+  position: relative;
+  overflow: auto;
 }
 
 #map-div img {
@@ -119,16 +102,59 @@ Placeholder stylings for MyMap
   object-fit: contain;
 }
 
-/* #map-div img {
+#map-div-b img {
+  position: absolute;
+  object-fit: contain;
+} */
+
+/* ====to this ==== */
+
+#map-div {
+  width: 500px;
+  height: 500px;
+  flex-grow: 1;
+  overflow: auto;
+}
+
+#map-div-b {
+  width: 1000px;
+  height: 1000px;
+  overflow: auto;
+}
+
+#map-div-child {
   width: 3000px;
   height: 2000px;
+  object-fit: contain;
+  position: relative;
+}
+
+#map-div-b-child {
+  width: 3000px;
+  height: 2000px;
+  object-fit: contain;
+  position: relative;
+}
+
+#map-div-child img {
   position: absolute;
-  object-fit: none;
-} */
+  object-fit: contain;
+}
+
+#map-div-b-child img {
+  position: absolute;
+  object-fit: contain;
+}
+
+/* ===end this === */
 
 .contestant-marker {
   width: 50px;
   height: 50px;
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
 }
 
 /* #contestant-test01 {
@@ -145,4 +171,18 @@ Placeholder stylings for MyMap
   left: 50%;
   background-color: rgb(255, 0, 0);
   border-radius: 50%;
+}
+
+#contestant-test02 {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  background-color: rgb(255, 0, 0);
+  border-radius: 50%;
+}
+
+.contestant-marker img {
+  width: 75px;
+  height: 75px;
+  position: absolute;
 }
