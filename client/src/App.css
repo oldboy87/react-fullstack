@@ -1,0 +1,148 @@
+/* ===Form stylings === */
+
+/* #root {
+  display: flex;
+  justify-content: center;
+} */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#section-form {
+  width: 80%;
+  height: 700px;
+  margin: 0 auto;
+  border: 10px solid blueviolet;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#feedback-form {
+  width: 80%;
+  height: 80%;
+  background-color: blue;
+  padding: 1em;
+  font-weight: 700;
+  color: black;
+  text-align: center;
+  border: 10px solid blueviolet;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+fieldset {
+  background-color: blueviolet;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+fieldset div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+
+legend {
+  color: bisque;
+}
+
+/* ===============
+root
+=============== */
+
+/* ===============
+Placeholder stylings for MyMap
+=============== */
+
+/* #map-container {
+  display: flex;
+  width: 80%;
+  height: 700px;
+  margin: 0 auto;
+  border: 10px solid blueviolet;
+} */
+
+/* #map-div {
+  height: 500px;
+  width: 500px;
+  display: flex;
+  background-color: blue;
+  color: black;
+  position: relative;
+  overflow: auto;
+} */
+
+#map-div {
+  height: 80vh;
+  width: 80vw;
+  display: flex;
+  background-color: blue;
+  color: black;
+  position: relative;
+  overflow: auto;
+}
+
+/* #map-div {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  display: flex;
+  left: 0;
+  top: 0;
+  background-color: blue;
+  color: black;
+  position: fixed;
+  overflow: auto;
+} */
+
+/* #map-div {
+  background-color: #fefefe;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 3000px;
+  height: 2000px;
+} */
+
+#map-div-b {
+}
+
+#map-div img {
+  position: absolute;
+  object-fit: contain;
+}
+
+/* #map-div img {
+  width: 3000px;
+  height: 2000px;
+  position: absolute;
+  object-fit: none;
+} */
+
+.contestant-marker {
+  width: 50px;
+  height: 50px;
+}
+
+/* #contestant-test01 {
+  position: relative;
+  top: 250px;
+  left: 450px;
+  background-color: rgb(255, 0, 0);
+  border-radius: 50%;
+} */
+
+#contestant-test01 {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  background-color: rgb(255, 0, 0);
+  border-radius: 50%;
+}
