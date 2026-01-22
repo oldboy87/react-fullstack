@@ -65,7 +65,9 @@ export default function MyInvestors() {
   useEffect(() => {
     async function fetchData() {
       console.log("MyInvestors Fetch:");
-      const response = await fetch("http://localhost:8080/investors");
+      const response = await fetch(
+        "https://react-fullstack-server-b2ff.onrender.com/investors",
+      );
       const data = await response.json();
       console.log(data);
       setInvestorsFetch(data);

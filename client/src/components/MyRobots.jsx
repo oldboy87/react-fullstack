@@ -226,7 +226,9 @@ export default function MyRobots({ setSelectedRobot }) {
   useEffect(() => {
     async function fetchData() {
       console.log("MyRobots Fetch:");
-      const response = await fetch("http://localhost:8080/robots");
+      const response = await fetch(
+        "https://react-fullstack-server-b2ff.onrender.com/robots",
+      );
       const data = await response.json();
       console.log(data);
       setRobotsFetch(data);

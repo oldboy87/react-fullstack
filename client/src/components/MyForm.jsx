@@ -8,7 +8,7 @@ export default function MyForm({ robot, robotId }) {
     formValues.robot = robotId;
     console.error(formValues);
 
-    fetch("http://localhost:8080/investors", {
+    fetch("https://react-fullstack-server-b2ff.onrender.com/investors", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
