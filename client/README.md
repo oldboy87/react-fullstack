@@ -9,6 +9,127 @@ REFLECTIONS
   -Got a google maps style map working with css, however I am having trouble working out how to do a fullscreen version. I can do so wit hscrolling, but if I want associated div and image to fit window dynamically, I am lacking information for that. There is also an issue with the contestant markers maintaining correct position when attempting this. I wanted it more so if using mobile, using a media query the map will be fullscreen with modal forms whenever user clicks on a marker. I will put this on hold and for now stick with a fixed size and just ensure positioning on screen makes sense for mobile devices (if for both landscape and portrait, that'd be great). May be able to have two sizes for the map without causing myself too many problems. UPDATE: Adding extra div allowed resizing just fine, although not in a particularly dynamic way.
   -Would like to focus screen on map marker. Tested with a href="contestant-test01" but doesn't seem to work. Need something more bespoke I think.
 
+- Concept
+  -Idea was for robots to have stats for strength, endurance and speed. The robots will move around randomly over time (viewable on teh map) and checks would be made on tehir proximity to other robots where stats are compared and damage is dealt to each other (higher strength inflicts more damage, endurance negates more damage, speed allows greater distance per movement). There would also be hordes of mutants that interact in a similar way.
+  -I was considering a cron job to handle these automatic updates but decided it'd require less research in the limited timeframe for me to "fake" the server updating the database automatically, by having logic to trigger on the hour using Date.now(), where any actively running clients would handle updates to movement and stats and update the database, with a timestamp included on when database was updated. If say, no clients are active for a several hours/days/weeks etc, the next time a client is active a check will be made on how long since last timestamp on database and then simulate how many movements there would have been since then, checking proximity to other robots each time. If the duration is over a certain length, skip all that and just do one step that randomises health, movement etc but with the ranges being more dramatic.
+  -Unfortunately, after a productive morning on friday, progress slowed to a crawl in the afternoon and evening, frustratingly down to fatigue and lack of sleep. I've decided to simplify it so stats beyond health are not factored into it. Might still keep them as data to display, but all that will be happening is random movement and random health adjustments.
+  -There was also going to be light gameplay in form of betting on robots and if they survive the day, you get a pay out. This is also going to be massively simplified, where you can invest in a robot but that's pretty much it.
+
+- Divs inside buttons. I wanted the entirety of each row in the robots table to be clickable. I think you can use eventlisteners in react just fine, but I was experimenting and put all teh div elements in each row in a button. Surprisingly, it seemed to work, although my css stylings didn't work properly. If I wanted the buttons to get as long as max-width allows, I would have to set it at a fixed measurement instead. Murmurs online were found that suggested this is indeed bad form, perhaps for this reason. It's also possible I didn't adjust my css properly! Anyway, for the sake of tiem, I'm going to just have the buttons contained within each individual div instead.
+
+- UseMemo
+  -Same as my react image gallery project, I'm using UseMemo while only kinda sorta understanding it. Again, it's doing the job and again with the error inititally displaying after the first time I click on table to sort (see: bottom of this list)
+  -I've got three main components that I want displayed all the time, each with their own fetch. I feel as though just having one fetch would probably be the sensible thing to do, but it also feels like that would not be in the spirit of the class preparations/revisions on having multiple routs. Plus, I just want multiple routes!
+  -In order for elements not in a particular route to disappear, I've included nested routes that basically just read params and feed back to their parents with useState. useMemo ensures the state is only updated if the params change. But I feel as though there's a more elegant solution.
+
+# Cannot update a component (`MyRobots`) while rendering a different component (`MyRobotParams`). To locate the bad setState() call inside `MyRobotParams`, follow the stack trace as described in https://react.dev/link/setstate-in-render
+
+- myStringSorter and myNumberSorter are methods I found from: https://dev.to/fpaghar/donesort-an-array-of-objects-ways-in-javascript-48hl
+
+While I understand what they do, the structure is not what I'm used to. Is this an advanced form of arrow functions? While there is an example of a function on that website that does combine string and number, it's use case was different to mine and I didn't want to try and unpack it. Instead I tried figuring it out for myself based on the string and number examples separately, but alas failed. The closest I got I left as commented out code in MyRobots.jsx (at time of writing), below are attempts to translate it into javascript I'm more familiar with. Was I close at any point? XD
+
+I think the problem I'm having is figuring out how to get the typeof getter(a)/getter(b). The function call looks like:
+
+mySorter(robotsFetch, (g) => g.name, sort);
+
+Arrow.... function? Constructed as am argument? What is this lunacy?!
+
+Also didn't help that I couldn't figure out how to stick a console log in this thing!
+
+# below are 2 attempts to turn this into a non-weird function:
+
+const mySorter = (arr, getter, order = "asc") => {
+console.error("mySorter:");
+console.log(arr);
+arr.sort(
+(a, b) => {
+console.log(getter(a));
+console.log(typeof getter(a));
+if (typeof getter(a) === "string") {
+getter(b).localeCompare(getter(a));
+} else {
+getter(b) - getter(a);
+}
+},
+(a, b) => {
+getter(a).localeCompare(getter(b));
+},
+);
+};
+
+const mySorter = (arr, getter, order = "asc") => {
+console.error("mySorter:");
+console.log(arr);
+
+    arr.sort((a, b) => {
+      console.log(getter(a));
+      console.log(typeof getter(a));
+      if (typeof getter(a) === "string") {
+        if (order === "desc") {
+          getter(b).localeCompare(getter(a));
+        } else {
+          getter(a).localeCompare(getter(b));
+        }
+      } else {
+        if (order === "desc") {
+          getter(b) - getter(a);
+        } else {
+          getter(a) - getter(b);
+        }
+      }
+    });
+
+};
+
+# END Non-Wierdify attempt ^
+
+- Naming conventions:
+  Naming things is usually the last thing I get right! This time I just want to point out that I recognise soem inconsistencies with singular and plural (setInvestorsFetch, setInvestorParams for example). Maybe I'll clean it up in this project, but something for me to just drill into my own skull in future assignments at least!
+
+- MyParams components: When both are in play, it updates params for BOTH tables. So names MUST be different.#
+
+- Sorting investment table by date DOES NOT WORK. While I believe I got the format of YYYY-MM-DD correctly, I think I've overlooked something as you can see from what I get from fetched data below. Also, I hadn't really thought about how I would sort date, so even if I didn't bork this I still wouldn't have given myself enough time to have it behave as intended! Will sadly leave it broken for this asignment _sad face_
+
+- Modal Form - was going to use a modal form to handle investments (user can add name and money to robot of choice) but I haven't done amodal form in vanilla js let alone react and it was too late in the day to figure out how. GOnna try and just piggy back off selected robot (which also currently isn't implemented)
+
+- Think I'm going to have to strip away the movement of robots across the map entirely! Will just have them scattered about in predefined locations. Idea was to fetch locations and robot ids from database to use with MyMap, then I'd use tailwind to apply coordinates (see css, would have been a percentage value for each axis). Gutted, but time is running out and fatigue is setting in _sad face_
+  -Also probably not going to have images taken from database for the map icons and just define them statically. Tsk tsk!
+
+- Regarding the input type number field. Apparently the webkit-inner-spin-button has limited browser support. Using text and limiting input and converting from string to number would likely be the way to go, but time.
+  -Update: Doesn't work on firefox, my browser! Checked on Edge (eww) and the code I swiped from mdm still showed when mouse hover. WOuld take more time than I have to figure out, so leaving the css out. It's ugly, but whaddyagonnado?
+
+- Intended to have Investor table be able to be collapsed into total invested for each investor and otehrwise more filtering options, but again, time. Also investors would have their own "profile" and would be matched as reference on database but.... time, Dr. Freeman.
+
+- Button stylings Time. General "this looks rubbish" stylings - time.
+
+- Links in Investor/Robots row left as is because styling borked when trying to change. Mind is melt. They do not work as intended. I was just going to have the whole rowfor robots select the robot like the portrait buttons do, but ah well. Now just function same as clicking headers (well not really as non-toggle).
+  -HEADERS DO TOGGLE THOUGH!!!!
+
+- Map markers don't show images. SOme do, not all. I can't even...
+
+- Would have also used conditional rendering to hide form when no robot selected.
+
+- Again, style left wanting. More responsiveness than usual for me, but will probably be rubbish on a mobile device. I had ideas! I had so many ideeeeeeaaaassssss!!!!!
+
+- Form submission is a complete failure. No way I'm going to fathom this out now, sort of works occassionally but not completely. Project is a big fat failure. Probably should have done the onChange usestate, but mind is melt.
+
+# 2026-01-16T00:00:00.000Z
+
+========
+List of things for me to keep track of:
+
+ATLAS: https://media.wired.com/photos/661fea6a440f32c413c45c75/1:1/w_1017,h_1017,c_limit/New%20atlas.jpg
+
+SOPHIA: https://images.bfmtv.com/XP4bHIBWgOgZ0ah3276Ar6CFeeA=/274x0:982x708/1248x0/images/-95847.jpg
+
+ASIMO: https://static0.pocketlintimages.com/wordpress/wp-content/uploads/129907-apps-news-honda-s-latest-asimo-robot-can-now-run-5-6-mph-and-even-predict-your-behaviour-image1-o7b2wn9prx.png
+
+AMECA: https://fortune.com/img-assets/wp-content/uploads/2023/07/GettyImages-1518943735-e1688981913791.jpg?w=1440&q=75
+
+SPOT: https://cdn.prod.website-files.com/64b98cc3f6731123d122e841/66329cf464f46b59134d96d2_425A2862%20copy%20Large.jpeg
+
+ROOMBA: https://sm.pcmag.com/pcmag_uk/review/i/irobot-roo/irobot-roomba-880_6kej.jpg
+
 ========
 GIT existing project:
 

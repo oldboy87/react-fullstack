@@ -1,37 +1,39 @@
 import "./App.css";
-import Header from "./components/Header";
+import { useEffect } from "react";
+import { useState } from "react";
 import MainSection from "./components/MainSection";
 import About from "./components/About";
 import MyForm from "./components/MyForm";
 import MyMap from "./components/MyMap";
+import MyRobots from "./components/MyRobots";
+import MyInvestors from "./components/MyInvestors";
+import MyModal from "./components/MyModal";
 
 import { Routes, Route, Link } from "react-router";
 
-const myFocus = () => {
-  console.log(document.getElementById("contestant-test02"));
-  document
-    .getElementById("contestant-test01")
-    .scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
-};
+//TODO: Had planned to append the following together to form the date value for investments table:
+// let myDate = new Date();
+// let year = myDate.getFullYear();
+// let month = myDate.getMonth();
+// let day = myDate.getDate();
 
 export default function App() {
+  const [selectedRobot, setSelectedRobot] = useState([]);
+  console.error("Selected Robot:");
+  console.error(selectedRobot);
   return (
     <>
-      {/* Anything within these comments at the top should NOT stay here */}
-      <button onClick={myFocus}>Focus on contestant-test02</button>
-      <MyMap />
-      <button id="focusme">Focus on me!</button>
-      {/* Anything within these comments at the top should NOT stay here */}
-      {/* <Header />
-      <h1>Company Name</h1>
-      <h2>Motto</h2>
-      <Link to="/">Main</Link> | <Link to="/about">About</Link> |{" "}
-      <Routes> */}
-      {/* static paths */}
-      {/* <Route element={<MainSection />} path={"/"} />
-        <Route element={<About />} path={"/about"} />
-        <Route element={<MyForm />} path={"/feedback"} />
-      </Routes> */}
+      <div id="map-form">
+        <MyMap />
+        <MyForm robot={selectedRobot[0]} robotId={selectedRobot[1]} />
+      </div>
+      <Routes>
+        <Route element={<MainSection />} path={"/"} />
+      </Routes>
+      <div id="robot-invest">
+        <MyRobots setSelectedRobot={setSelectedRobot} />
+        <MyInvestors />
+      </div>
     </>
   );
 }
